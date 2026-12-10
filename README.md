@@ -1,3 +1,21 @@
 # UbiThings
 
-Personal Inventory Management System.
+An open-source personal inventory that you can install yourself or use as a
+hosted service. It answers three questions instantly: do I have this, where
+is it now, and where should it be.
+
+Everything lives in containers (a house, a room, a drawer, a toolbox) nested
+as deep as needed, and a printed QR label on a container opens its contents
+on the phone.
+
+## Status
+
+Design, before implementation. Nothing runs yet.
+
+- [Specification](docs/spec.md): what UbiThings does and how it is used.
+- [Decision log](docs/decisions.md): every decision, with its status, date
+  and origin.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE).
