@@ -29,7 +29,11 @@ status, when, and where the idea came from. The owner takes every decision.
 | 8 | The UI starts in English and becomes multilingual later | adopted | before 2026-10-27 | Owner |
 | 9 | Audience: individuals and families, not businesses | pending | 2026-12-07 | Owner |
 | 50 | An inventory is an entity of its own, not something a person owns: people relate to it as its administrators or members, it can have several of each, and a person can belong to several inventories | adopted | 2026-12-10 | Owner |
-| 51 | Things nobody is assigned to: whether people are assigned only to the inventory or also to containers and items, and what happens to whatever is left with no one | pending | 2026-12-10 | Owner |
+| 51 | People are assigned to the inventory and also to its containers and items, with permissions (dad's toolbox). A container or item with no one assigned follows the inventory's roles; that is the normal case. An inventory always keeps at least one administrator: the last one names another or deletes the inventory | adopted | 2026-12-10; decided 2026-12-11 | Owner |
+| 56 | An assignment reaches everything inside the container, sub-containers and items; something inside can have its own assignment, which replaces the inherited one | adopted | 2026-12-11 | Owner |
+| 57 | In a container or item assigned to someone else, the other members of the inventory can see it, search it and move things in or out, so the inventory keeps saying where everything is; they cannot edit or delete it. Hiding it from them is the `hidden` flag (#42) | adopted | 2026-12-11 | Owner |
+| 58 | An administrator of the inventory can always change or remove an assignment, except on a hidden container (#60), so nothing stays locked when its person leaves the inventory or loses their account | adopted | 2026-12-11 | Owner |
+| 59 | The data model holds assignments from the first version, so no data has to be migrated later; the screen to assign people comes after the MVP | adopted | 2026-12-11 | Owner |
 
 ## Apps and devices
 
@@ -95,8 +99,9 @@ status, when, and where the idea came from. The owner takes every decision.
 | 39 | The hosting documentation explains how to deploy on a VPS | adopted | 2026-12-07 | Owner, after exploration |
 | 52 | A home install: the documentation explains several ways to get HTTPS and to reach it from outside the home, none of them mandatory: an own domain with a certificate (Caddy, for example), Tailscale, or a VPS. In the browser, offline use and the camera need HTTPS; without it, the native apps cover both | adopted | 2026-12-10 | Owner, after exploration |
 | 40 | Authentication: passwords hashed with Argon2, JWT access and refresh tokens, email verification | pending | before 2026-10-27 | Owner |
-| 41 | Roles inside an inventory: the early notes said owner, editor and reader; the owner now speaks of administrators and members, each allowed certain actions | pending | before 2026-10-27; reworded 2026-12-10 | Owner |
+| 41 | Roles inside an inventory: administrators and members (#50), and people assigned to containers and items (#51). Still open: what a member may do with whatever has no one assigned (change everything, or only add and move), and whether guests get a read-only role, as the early notes' owner, editor and reader suggested | pending | before 2026-10-27; reworded 2026-12-11 | Owner |
 | 42 | A `hidden` flag per container: a private drawer that family or guests never see, not even in the copy on their devices | adopted | 2026-12-07 | Exploration |
+| 60 | A hidden container (#42) is seen only by the person assigned to it, not even by the inventory's administrators. It is the one exception to #58: an administrator cannot reassign it, and if its person loses their account, an administrator can only delete it without opening it | adopted | 2026-12-11 | Owner |
 | 43 | Backup, if the database is SQLite (#36): a consistent snapshot made with `VACUUM INTO`, packed with the photos into one compressed archive and sent to S3-compatible storage | adopted | 2026-12-07 | Exploration |
 | 44 | An off-site copy of the backups with restic | pending | 2026-12-07 | Exploration |
 | 45 | zstd rather than zip for compression; measure ratio and speed before relying on it | adopted | 2026-12-07 | Owner, after exploration |
