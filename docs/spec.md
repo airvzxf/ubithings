@@ -73,18 +73,19 @@ Both are first-class; the same software serves them.
   like an item.
 - **Item**: a thing you own. It has a name, an optional manual code, notes,
   a quantity, a photo, tags, an optional QR label, and two places: its home
-  container and the container it is in now.
+  container and the container it is in now. An item can also sit at the root
+  of the inventory, with no container.
 - **Assignment**: a group of people assigned to a container or an item
   (dad's toolbox, or a drawer for both parents). Its administrators manage
   the group and decide whether a container is hidden; the last one names
-  another before leaving, and if they lose their account, the member who has
-  been in the group the longest takes over. Everyone in the group can see,
-  add, move, edit and delete. The assignment reaches everything inside,
-  unless something inside has its own. The other members of the inventory
-  can see it, search it, move it and move things in or out, but not edit or
-  delete it; an inventory administrator can always change or remove it,
-  except on a hidden container. Most things have no one assigned: any member
-  can add, move, edit and delete them.
+  another before leaving, and if they lose their account or leave the
+  inventory, the member who has been in the group the longest takes over.
+  Everyone in the group can see, add, move, edit and delete. The assignment
+  reaches everything inside, unless something inside has its own. The other
+  members of the inventory can see it, search it, move it and move things in
+  or out, but not edit or delete it; an inventory administrator can always
+  change or remove it, except on a hidden container. Most things have no one
+  assigned: any member can add, move, edit and delete them.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".
@@ -100,10 +101,13 @@ Both are first-class; the same software serves them.
   container as hidden is its first administrator, and an existing container
   can be hidden only by an administrator of its group, once everything
   inside belongs to the group: put there by someone in the group, and
-  assigned to no one outside it. Moves into, inside or out of it appear only
-  in its group's history. An inventory administrator cannot reassign it. If
-  nobody is left in its group (the app warns the last one first), an
-  inventory administrator can only delete it, unopened.
+  assigned to no one outside it. Nothing inside can be assigned to anyone
+  outside the group either: if someone leaves the group while others stay,
+  what inside is assigned to them moves up to the container above. Moves
+  into, inside or out of it appear only in its group's history. An inventory
+  administrator cannot reassign it. If nobody is left in its group (the app
+  warns the last one first), an inventory administrator can only delete it,
+  unopened.
 
 ## How it is used
 
