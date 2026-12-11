@@ -67,17 +67,24 @@ Both are first-class; the same software serves them.
 - **Container**: a place that holds items and other containers. It has a
   name, an optional short manual code written on it (for example `CR-005`),
   a description, a photo and a QR label. A container can be marked fixed (a
-  house, a room), and then it never moves. A movable one (a toolbox) goes
-  anywhere, carries everything inside it, and has a home, like an item.
+  house, a room), and then it never leaves its place in the tree, though it
+  travels with a movable container that holds it. A movable one (a
+  toolbox) goes anywhere, carries everything inside it, and has a home,
+  like an item.
 - **Item**: a thing you own. It has a name, an optional manual code, notes,
   a quantity, a photo, tags, an optional QR label, and two places: its home
   container and the container it is in now.
-- **Assignment**: a person can be assigned to a container or an item (dad's
-  toolbox). The assignment reaches everything inside, unless something
-  inside has its own. The other members can see it, search it and move
-  things in or out, but not edit or delete it; an administrator can always
-  change or remove it, except on a hidden container. Most things have no
-  one assigned: any member can add, move, edit and delete them.
+- **Assignment**: a group of people assigned to a container or an item
+  (dad's toolbox, or a drawer for both parents). Its administrators manage
+  the group and decide whether a container is hidden; the last one names
+  another before leaving, and if they lose their account, the member who has
+  been in the group the longest takes over. Everyone in the group can see,
+  add, move, edit and delete. The assignment reaches everything inside,
+  unless something inside has its own. The other members of the inventory
+  can see it, search it, move it and move things in or out, but not edit or
+  delete it; an inventory administrator can always change or remove it,
+  except on a hidden container. Most things have no one assigned: any member
+  can add, move, edit and delete them.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".
@@ -87,13 +94,16 @@ Both are first-class; the same software serves them.
 - **Label**: a printed QR code that carries only an ID, under a scheme of
   its own and with no domain, laid out in two blocks: one for people and
   one for the app.
-- **Hidden container**: a private drawer that only the person assigned to
-  it sees; family, guests and administrators never see it, not even in the
-  copy on their devices. It always has its person: whoever creates a
-  container as hidden is assigned to it, and an existing container can be
-  hidden only by its assigned person. An administrator cannot reassign it.
-  If its person leaves the inventory (the app warns them first) or loses
-  their account, an administrator can only delete it, unopened.
+- **Hidden container**: a private drawer that only its group sees; family,
+  guests and administrators of the inventory never see it, not even in the
+  copy on their devices. It always has its group: whoever creates a
+  container as hidden is its first administrator, and an existing container
+  can be hidden only by an administrator of its group, once everything
+  inside belongs to the group: put there by someone in the group, and
+  assigned to no one outside it. Moves into, inside or out of it appear only
+  in its group's history. An inventory administrator cannot reassign it. If
+  nobody is left in its group (the app warns the last one first), an
+  inventory administrator can only delete it, unopened.
 
 ## How it is used
 
@@ -119,8 +129,11 @@ the camera.
   notes, tags and home.
 - Print labels for containers and, when useful, for items.
 - Delete things. Deleting a container with things inside asks whether to
-  move them elsewhere or to delete the whole branch. A deletion only marks
-  things as deleted, so they can come back.
+  move them elsewhere or to delete the whole branch; if the branch holds
+  fixed containers, the app says so, and they can go elsewhere with the
+  rest or be deleted with it. A deletion only marks things as deleted, so
+  they can come back, and the app offers to undo it right after. While a
+  thing's home is deleted, the thing shows no home.
 
 ### Everyday use
 
@@ -187,8 +200,12 @@ These ideas are explored but kept out of the first version:
 - The screen to assign people to containers and items. The data model
   holds assignments from the first version.
 - The trash: a screen to recover deleted things, and their automatic purge.
-  Deletions are marked from the first version.
-- A read-only role, for guests or a shared tablet in the kitchen.
+  Deletions are marked from the first version, and a deletion can be undone
+  right after it is made.
+- A read-only role, for guests or a shared tablet in the kitchen, and a
+  guest role in a group, which only sees a hidden container.
+- Requests: when someone else's thing stands in the way, ask an inventory
+  administrator, who accepts, rejects or moves it, with notifications.
 - The native apps for Android, iOS and the desktop.
 
 ## Next step
