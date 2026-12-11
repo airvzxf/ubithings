@@ -19,7 +19,9 @@ depth limit. A printed QR label on a container opens its contents on the
 phone.
 
 It is meant for individuals and families. A family shares one inventory,
-but not everyone can change everything.
+but not everyone can change everything. A small group (a club, a workshop)
+can use it too, but it has no business features such as stock levels,
+purchasing or invoicing.
 
 ## Ways to use it
 
@@ -64,9 +66,9 @@ Both are first-class; the same software serves them.
   last one names another or deletes the inventory.
 - **Container**: a place that holds items and other containers. It has a
   name, an optional short manual code written on it (for example `CR-005`),
-  a description, a photo and a QR label. Some containers never move (a
-  house), others do (a toolbox); whether the app tells them apart is still
-  open.
+  a description, a photo and a QR label. A container can be marked fixed (a
+  house, a room), and then it never moves. A movable one (a toolbox) goes
+  anywhere, carries everything inside it, and has a home, like an item.
 - **Item**: a thing you own. It has a name, an optional manual code, notes,
   a quantity, a photo, tags, an optional QR label, and two places: its home
   container and the container it is in now.
@@ -75,7 +77,7 @@ Both are first-class; the same software serves them.
   inside has its own. The other members can see it, search it and move
   things in or out, but not edit or delete it; an administrator can always
   change or remove it, except on a hidden container. Most things have no
-  one assigned and follow the inventory's roles.
+  one assigned: any member can add, move, edit and delete them.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".
@@ -87,8 +89,11 @@ Both are first-class; the same software serves them.
   one for the app.
 - **Hidden container**: a private drawer that only the person assigned to
   it sees; family, guests and administrators never see it, not even in the
-  copy on their devices. An administrator cannot reassign it; if its person
-  loses their account, an administrator can only delete it, unopened.
+  copy on their devices. It always has its person: whoever creates a
+  container as hidden is assigned to it, and an existing container can be
+  hidden only by its assigned person. An administrator cannot reassign it.
+  If its person leaves the inventory (the app warns them first) or loses
+  their account, an administrator can only delete it, unopened.
 
 ## How it is used
 
@@ -101,6 +106,11 @@ scan, move, register something new. A tablet or a computer serves
 sustained, complex administration: building and reorganizing the tree,
 registering many items, printing labels.
 
+The MVP is the web UI, installable and usable offline. The native apps come
+after it: Android first, then iOS, then the desktop apps. Until then, a
+home install without HTTPS works in the browser only online and without
+the camera.
+
 ### Administration
 
 - Build the tree: create a container at the top or inside another one. The
@@ -108,6 +118,9 @@ registering many items, printing labels.
 - Register items from inside a container, with their quantity, photo,
   notes, tags and home.
 - Print labels for containers and, when useful, for items.
+- Delete things. Deleting a container with things inside asks whether to
+  move them elsewhere or to delete the whole branch. A deletion only marks
+  things as deleted, so they can come back.
 
 ### Everyday use
 
@@ -119,16 +132,18 @@ registering many items, printing labels.
   (still to be checked on Android and iOS).
 - **Browse** the tree, for example `house → study → closet → box CR-005`.
 - **Move** things: pick the destination container in the app, or scan its
-  label. Scanning is one way, not the only one. Every move is recorded:
-  what moved, from where, to where, who and when.
+  label. Scanning is one way, not the only one. A container carries
+  everything inside it. Every move is recorded: what moved, from where, to
+  where, who and when.
 
 ### Without a connection
 
 The app keeps a copy of the whole inventory on the device, with photos at a
 reduced size, so search results can show pictures; full-size photos stay on
 the server. With no connection it stays readable, and it says "offline"
-only while it is offline. Changing anything needs a connection: there is no offline
-editing in the MVP.
+only while it is offline. Changing anything needs a connection: there is no
+offline editing in the MVP. Signing out deletes the copy from the device,
+and so does losing access to an inventory, at the next sync.
 
 ## Principles
 
@@ -139,6 +154,9 @@ editing in the MVP.
 - **Runs anywhere**: no mandatory third-party service and no dependency
   with an AGPL-incompatible license, so the same software runs at home, on
   a VPS and as the hosted service.
+- **SQLite everywhere**: one database file per inventory and one for the
+  accounts, both at home and in the hosted service, so there is one engine
+  and one backup path.
 - **English** for identifiers, keys and URLs. The UI starts in English and
   becomes multilingual later.
 - **No invented numbers**: where a figure is needed, the documentation says
@@ -168,6 +186,10 @@ These ideas are explored but kept out of the first version:
 - Offline editing.
 - The screen to assign people to containers and items. The data model
   holds assignments from the first version.
+- The trash: a screen to recover deleted things, and their automatic purge.
+  Deletions are marked from the first version.
+- A read-only role, for guests or a shared tablet in the kitchen.
+- The native apps for Android, iOS and the desktop.
 
 ## Next step
 
