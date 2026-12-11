@@ -60,7 +60,8 @@ Both are first-class; the same software serves them.
 - **Inventory**: an entity of its own, not something a person owns. People
   relate to it as administrators or members; it can have several of each,
   and a person can belong to several inventories (their own home and their
-  parents', for example).
+  parents', for example). It always keeps at least one administrator: the
+  last one names another or deletes the inventory.
 - **Container**: a place that holds items and other containers. It has a
   name, an optional short manual code written on it (for example `CR-005`),
   a description, a photo and a QR label. Some containers never move (a
@@ -69,6 +70,12 @@ Both are first-class; the same software serves them.
 - **Item**: a thing you own. It has a name, an optional manual code, notes,
   a quantity, a photo, tags, an optional QR label, and two places: its home
   container and the container it is in now.
+- **Assignment**: a person can be assigned to a container or an item (dad's
+  toolbox). The assignment reaches everything inside, unless something
+  inside has its own. The other members can see it, search it and move
+  things in or out, but not edit or delete it; an administrator can always
+  change or remove it, except on a hidden container. Most things have no
+  one assigned and follow the inventory's roles.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".
@@ -78,8 +85,10 @@ Both are first-class; the same software serves them.
 - **Label**: a printed QR code that carries only an ID, under a scheme of
   its own and with no domain, laid out in two blocks: one for people and
   one for the app.
-- **Hidden container**: a private drawer that family and guests never see,
-  not even in the copy on their devices.
+- **Hidden container**: a private drawer that only the person assigned to
+  it sees; family, guests and administrators never see it, not even in the
+  copy on their devices. An administrator cannot reassign it; if its person
+  loses their account, an administrator can only delete it, unopened.
 
 ## How it is used
 
@@ -157,6 +166,8 @@ These ideas are explored but kept out of the first version:
   part that goes elsewhere is registered as another item.
 - Fuzzy search that tolerates typos, with synonyms (one tool, two names).
 - Offline editing.
+- The screen to assign people to containers and items. The data model
+  holds assignments from the first version.
 
 ## Next step
 
