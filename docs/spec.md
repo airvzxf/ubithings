@@ -30,13 +30,16 @@ business features such as invoicing or suppliers.
 Both are first-class; the same software serves them.
 
 - **Install it yourself.** On your own computer (Linux, Windows or macOS),
-  used from the phone on the same home network, or on a VPS or cloud
-  server you control. Reaching a home install from outside the home takes
-  some skill, such as opening ports on the router or changing its settings.
-  In the browser, offline use and the camera need HTTPS; the documentation
-  explains several ways to get it, none of them mandatory: an own domain
-  with a certificate, Tailscale, or a VPS. Without HTTPS, the native apps
-  cover both.
+  used from the phone on the same home network, or on a VPS or cloud server
+  you control. Reaching a home install from outside the home takes some
+  skill, such as opening ports on the router or changing its settings. In
+  the browser of a phone or another computer, offline use, the camera and
+  passkeys need HTTPS; the documentation explains several ways to get it,
+  none of them mandatory: an own domain with a certificate, Tailscale, or a
+  VPS. Without HTTPS, the native apps cover them, over a connection of
+  their own: each phone or computer pairs once, scanning a QR code that the
+  server shows on its own computer or taking it from a device already
+  paired, with no domain and no certificate to renew.
 - **Use the hosted service.** Anyone in the world signs up and builds their
   own containers, sub-containers and items, with no installation. The
   service may be commercial: it charges for the hosting, not for the
@@ -60,6 +63,16 @@ Both are first-class; the same software serves them.
    things stay private.
 9. **The app never lies about a place.** It says where a thing is, or that
    nobody knows; it never invents a place for it.
+10. **A leak is not a map of the house.** Whoever steals the server's data,
+    a backup or a phone learns neither what there is in a house nor where:
+    the content is encrypted on the device, and only the inventory's people
+    read it.
+11. **A slip does not lose everything.** Losing a phone, or every device in
+    a fire, does not lose the inventory: another device, another member or a
+    recovery key kept outside the home brings it back.
+12. **Your data goes with you.** Anyone can export what they see, after
+    typing their phrase, to a file that opens without the app, to keep it
+    when they leave or for when the app is long gone.
 
 ## Concepts
 
@@ -79,23 +92,23 @@ Both are first-class; the same software serves them.
   a quantity, a photo, tags, an optional QR label, and two places: its home
   container and the container it is in now. Every item is in a container:
   Unplaced, when nobody knows where.
-- **Circle**: a named group of people inside an inventory (Dad, or
-  Family safe), with administrators and members. A container or an item
-  belongs to one circle at most; most belong to none, and then any member
-  can add, move, edit and delete them. Everyone in a circle can see, add,
-  move, edit and delete what belongs to it. Its level decides who else sees
-  it: at the members level, the rest of the inventory sees it, searches it
-  and moves it, but cannot edit or delete it; at the private level, only
-  the circle sees it, not even the inventory's administrators, and it never
-  reaches anyone else's device. A circle covers only what is given it,
-  never what is inside: moving a thing changes its place, never who sees or
-  edits it. When something moves into a place of another circle, the app
-  offers to give it that circle ("make it private too?"), and only if the
-  person moving it may edit it. Making private something the whole
-  inventory saw goes to the trash like a deletion: whoever did it or an
-  inventory administrator can undo it. Something you see inside a place you
-  do not see shows a path with no hint of where it is: `place not visible →
-  passports`.
+- **Circle**: a named group of people inside an inventory (Dad, or Family
+  safe), with administrators and members. A container or an item belongs to
+  one circle at most; most belong to none, and then any member can add,
+  move, edit and delete them. Everyone in a circle can see, add, move, edit
+  and delete what belongs to it. Its level decides who else sees it: at the
+  members level, the rest of the inventory sees it, searches it and moves
+  it, but cannot edit or delete it; at the private level, only the circle
+  sees it, not even the inventory's administrators, and it never reaches
+  anyone else's device; the server stores it encrypted with the circle's own
+  key. A circle covers only what is given it, never what is inside: moving a
+  thing changes its place, never who sees or edits it. When something moves
+  into a place of another circle, the app offers to give it that circle
+  ("make it private too?"), and only if the person moving it may edit it.
+  Making private something the whole inventory saw goes to the trash like a
+  deletion: whoever did it or an inventory administrator can undo it.
+  Something you see inside a place you do not see shows a path with no hint
+  of where it is: `place not visible → passports`.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".
@@ -129,9 +142,9 @@ sustained, complex administration: building and reorganizing the tree,
 registering many items, printing labels.
 
 The MVP is the web UI, installable and usable offline. The native apps come
-after it: Android first, then iOS, then the desktop apps. Until then, a
-home install without HTTPS works in the browser only online and without
-the camera.
+after it: Android first, then iOS, then the desktop apps. Until then, a home
+install without HTTPS works in the browser only online, without the camera,
+and opens with a phrase instead of a fingerprint.
 
 ### Administration
 
@@ -155,7 +168,7 @@ the camera.
   by Ana"; `place not visible` for whoever does not see the drawer). A
   deletion only marks things as deleted: the app offers to undo it right
   after, and later the trash recovers it whole, also what the person
-  recovering it does not see. What has been in the trash for a while is
+  recovering it does not see. What has been in the trash for 30 days is
   purged automatically. While a thing's home is deleted, the thing shows no
   home.
 - Mark a container as public, to open it in the catalogue.
@@ -180,8 +193,10 @@ A shop shares the link of its catalogue. A customer opens it in any
 browser, with no account, and searches or browses what is in the public
 places, with paths that start at the public place, such as `sales floor →
 aisle 3 → bay 2`, or `place not visible → drill` for something inside a
-private box. The catalogue is read-only and works only online, and it
-never shows notes, homes, history or people.
+private box. The catalogue is read-only and works only online, and it never
+shows notes, homes, history or people. It is the one content the server
+holds in clear: the devices of the inventory publish what is in a public
+place, and only under the mark of an administrator, which they verify.
 
 ### Without a connection
 
@@ -190,8 +205,58 @@ device, with photos at a reduced size, so search results can show pictures;
 full-size photos stay on the server. With no connection it stays readable,
 and it says "offline" only while it is offline. Changing anything needs a
 connection: there is no offline editing in the MVP. Signing out deletes the
-copy from the device, and so does losing access to an inventory, at the
-next sync.
+copy and its keys from the device, and so does losing access to an
+inventory, at the next sync.
+
+### Privacy and keys
+
+Everything written in an inventory is encrypted on the device before it
+leaves it: names, codes, notes, photos, tags, quantities, the names of
+circles and of people, and the history. Only the devices of the inventory's
+people read it; what belongs to a private circle, only the devices of that
+circle's people. The server keeps in clear only the structure it needs to
+sync: which thing is inside which, circles, marks, dates and who belongs to
+the inventory. It can count things and see when they change, but not what or
+where they are, so a stolen backup or a breach of the hosted service is not
+a map of anyone's house. Search runs on the device, over its copy.
+
+- **Opening the app.** The copy on the device is encrypted too, and opens
+  with a fingerprint or face (a passkey) or with a long phrase, also
+  offline. Everyone has a phrase, even if they open the app with a
+  fingerprint. In a home install without HTTPS, the browser has no passkeys,
+  and the phrase opens it. Whatever hands a key or the data to someone else
+  asks for the phrase, never only a fingerprint, which works on someone
+  asleep: exporting, adding a device, and adding a person to a private
+  circle or to the inventory. The account's password only signs in; it never
+  opens the data.
+- **A new device or a new member.** Each person has a key of their own,
+  checked in person once: a member's phone scans the QR code the newcomer's
+  device shows, or the two compare a short code over a call. Every key
+  shared with them goes into a copy of their keys that only their devices
+  and their recovery key open, and a new device of theirs is checked the
+  same way by another of their devices. A server in hostile hands cannot
+  slip in a key of its own.
+- **Recovery.** Each account gets a recovery key, to keep outside the home,
+  on paper elsewhere or in a password manager: the inventory is needed most
+  after a fire or a theft. Recovering the account by email gives back the
+  account, not the data. A person who loses every device gets their keys
+  back from their recovery key, and the keys they share from the others: the
+  inventory's from another member, a circle's from someone in it. What
+  nobody can give back is lost: the things stay in their places and with
+  their labels, shown as unreadable, until someone writes them again or
+  deletes them. The app knows no ages: a child recovers like anyone else.
+- **Limits.** A server in hostile hands for a while could serve an altered
+  web UI that steals keys, or delete and move things. Encryption stops the
+  mass theft of the data, not that; the signed native apps narrow the
+  altered web UI, and backups the rest. Without HTTPS, anyone on the same
+  network could do the same through the web UI, altering it on its way or
+  acting with the password or the session they read. The web UI warns
+  while it runs without HTTPS, but the warning does not protect, since an
+  altered web UI could hide it; the native apps are not exposed, since
+  they encrypt their connection themselves. Whoever opens a phone with
+  its owner's finger while they sleep, or with the phone's unlock code,
+  sees what the owner sees, screen by screen, but without the phrase they
+  cannot hand a key or the data to anyone.
 
 ## Principles
 
@@ -199,6 +264,11 @@ next sync.
   browser that renders its views itself, online and offline, with no heavy
   SPA framework; native apps for Android and iOS; and desktop apps
   for Linux, macOS and Windows.
+- **Encrypted on the device, one implementation**: the apps encrypt with
+  their own code, compiled to WebAssembly for the browser, so the web UI and
+  the native apps share it, with or without HTTPS. HTTPS is still what
+  keeps the web UI from being altered on its way; the native apps encrypt
+  their connection themselves.
 - **Runs anywhere**: no mandatory third-party service and no dependency
   with an AGPL-incompatible license, so the same software runs at home, on
   a VPS and as the hosted service.
@@ -243,10 +313,11 @@ These ideas are explored but kept out of the first version:
    decision; each one later becomes an acceptance test.
 2. A throwaway prototype, only for what is risky: offline sync, circles
    and deletion. It is deleted once it has answered its questions.
-3. Version 1, written from scratch. Before it, the label ID and a
-   versioned, documented export format are frozen. A later major version
-   may redo everything, as long as it imports the previous export; a
-   self-hosted install makes a copy before it migrates.
+3. Version 1, written from scratch. Before it, the label ID is frozen. A
+   whole inventory moves to another server in its database file. A later
+   major version may redo everything, as long as it migrates the previous
+   database files: the server migrates the structure, and each device the
+   content it reads. A self-hosted install makes a copy before it migrates.
 
 ## Next step
 
