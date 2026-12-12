@@ -64,6 +64,9 @@ end up sharing it.
    circle or take things out of it (#58).
 4. With seven people nothing changes: what each person sees depends only on
    the circle of each thing, never on walking the tree (#89).
+5. To go faster, Dad prints a sheet of labels and sticks them on the boxes
+   first. Scanning one, whose ID the inventory does not know yet, offers to
+   register the box with it (#113).
 
 ## 3. The safe with four small boxes
 
@@ -118,6 +121,9 @@ Sofi is a member: she may add, move, edit and delete whatever has no circle
 3. She closes the app without undoing. Later, Ana finds the deletion in the
    trash and recovers it: the room comes back with everything the deletion
    moved or deleted, except what someone moved or deleted since (#54, #73).
+4. In her box she keeps a drawing for Ana, tagged "for mom". The tag is
+   text inside the drawing's content, encrypted with her circle's key, so
+   nobody else sees it, not even among the tags the app suggests (#114).
 
 ## 5. Bea's hardware store
 
@@ -215,7 +221,8 @@ Dad's watch in "Dad's private things", which Ana does not see.
    app lists it: "you cannot delete these; they stay in Unplaced" (#95).
 3. The watch goes to Unplaced too, and the app never mentions it (#95).
 4. Dad finds both in Unplaced, each with "was in: drawer, deleted by Ana"
-   (#96). Unplaced says the truth: nobody knows where they are now.
+   (#96), even once the purge has removed the drawer. Unplaced says the
+   truth: nobody knows where they are now.
 5. If Ana really wants the multimeter gone, she first takes it out of the
    circle "Dad", which she may do as an administrator of the inventory
    (#58), and then deletes it.
@@ -252,6 +259,11 @@ built-in closets are fixed; boxes and furniture are movable.
    see it, so it goes to Unplaced (#95). Leo finds it there with "was in:
    closet, deleted by Dad" and moves it to his new room. A fixed container
    that lands in Unplaced may leave it too (#70).
+5. While unpacking, Ana creates the temporary place "boxes to unpack" in
+   the new hall. Once it has held nothing for some days, the app deletes
+   it, and it waits in the trash, where an administrator can undo it until
+   the purge (#17). Had Leo's private box still been there, the place would
+   not have been empty, though Ana could not see why.
 
 ## 11. A box given away
 
@@ -284,11 +296,12 @@ Dad started on an old laptop at home and printed 60 labels. Two years later
 he moves to the hosted service.
 
 1. He copies the inventory's database file to the hosted service (#68).
-   Its content is encrypted already, so Leo's private box moves too. Each
-   of them signs in there, and their phones prove they hold the keys the
-   inventory keeps for them (#68); Leo's devices read his box on the new
-   service. An export would not do: it is a copy to read, of what Dad sees
-   (#100).
+   Its content is encrypted already, so Leo's private box moves too, and
+   so do the keys shared with each of them, sealed to their own (#109).
+   Each of them signs in there, and their phones prove they hold the keys
+   the inventory keeps for them (#68); Leo's devices read his box on the
+   new service. An export would not do: it is a copy to read, of what Dad
+   sees (#100).
 2. The labels carry only `ubithings:<ID>`, with no domain (#20, #25), and
    the IDs survive the move, so every label keeps working.
 3. Later, a new major version redoes the data model. The server migrates
@@ -324,8 +337,10 @@ are lost.
 
 1. The phones hold a copy newer than the server. They must drop it and
    download it again instead of catching up.
-2. Open: how a device learns that the server went back in time belongs to
-   the sync decision (#32); backup and restore in the MVP is #46.
+2. Each phone notices it: the server no longer has the last operation the
+   phone knew, so it drops its copy, downloads it again and says the server
+   went back to an earlier copy (#32). Backup and restore in the MVP is
+   still open (#46).
 3. The backup does not hold the server's key (#111): the restored server
    has a new one. Each native app stops, says the server changed, and
    pairs again with the QR code on the server's computer.
@@ -349,6 +364,10 @@ Ana's phone is stolen at the market, locked.
    a device to her keys, or add anyone to her private circles or to the
    inventory, and without it or her recovery key they cannot change it
    (#89, #100, #105, #107).
+5. Afraid that someone saw her type her phrase, Ana changes it on her
+   computer. Her tablet, offline at home, still opens with the old one; at
+   its next sync it asks her for the new one, checks it and forgets the old
+   one (#105).
 
 ## 17. A laptop in for repair
 
@@ -377,7 +396,8 @@ Someone breaks into the hosted service and dumps its whole database.
 4. If the intruder keeps control of the server for a while, they cannot slip
    in a key of their own, since keys go only to devices checked in person
    (#107), nor open a family's house to a catalogue, since the devices
-   publish only under a public mark signed by an administrator (#93). In
+   publish only under a public mark signed by an administrator (#93), nor
+   hand a phone an old name or note in place of one it already saw (#47). In
    Bea's store, whose sales floor is open, it could move stock from the
    warehouse onto it, as it can move anything. They could serve an altered
    web UI that steals the keys of whoever opens it, or delete and move
