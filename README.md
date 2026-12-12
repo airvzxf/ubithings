@@ -15,6 +15,8 @@ Design, before implementation. Nothing runs yet.
 - [Specification](docs/spec.md): what UbiThings does and how it is used.
 - [Decision log](docs/decisions.md): every decision, with its status, date
   and origin.
+- [Scenarios](docs/scenarios.md): real situations that every decision is
+  walked through.
 
 ## License
 
