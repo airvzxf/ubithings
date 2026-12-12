@@ -17,6 +17,8 @@ Design, before implementation. Nothing runs yet.
   and origin.
 - [Scenarios](docs/scenarios.md): real situations that every decision is
   walked through.
+- [Data model](docs/data-model.md): what is stored, and what the server
+  holds in clear.
 
 ## License
 

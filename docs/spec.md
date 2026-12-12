@@ -2,7 +2,8 @@
 
 Status: design, before implementation. Decisions and open questions live in
 [decisions.md](decisions.md), and every decision is walked through the
-[scenarios](scenarios.md); the data model is the next step.
+[scenarios](scenarios.md); the [data model](data-model.md) says what is
+stored and what the server holds in clear.
 
 ## What it is
 
@@ -92,6 +93,8 @@ Both are first-class; the same software serves them.
   a quantity, a photo, tags, an optional QR label, and two places: its home
   container and the container it is in now. Every item is in a container:
   Unplaced, when nobody knows where.
+- **Thing**: a container or an item. Both are one entity, with the same
+  rules for moving, deleting, circles, labels and history.
 - **Circle**: a named group of people inside an inventory (Dad, or Family
   safe), with administrators and members. A container or an item belongs to
   one circle at most; most belong to none, and then any member can add,
@@ -112,12 +115,14 @@ Both are first-class; the same software serves them.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".
-- **Temporary place**: a zone such as "working in the yard". It archives
-  itself once it has been empty for some days, so the tree does not fill up
-  with old places.
-- **Label**: a printed QR code that carries only an ID, under a scheme of
-  its own and with no domain, laid out in two blocks: one for people and
-  one for the app.
+- **Temporary place**: a zone such as "working in the yard". Once it has
+  held nothing for some days, counting what someone does not see, the app
+  deletes it, so the tree does not fill up with old places; like any
+  deletion, it goes to the trash.
+- **Label**: a printed QR code that carries only the ID of its thing, under
+  a scheme of its own and with no domain, laid out in two blocks: one for
+  people and one for the app. Scanning a pre-printed label whose ID the
+  inventory does not know offers to register a thing with it.
 - **Public place**: a container that an inventory administrator opens to
   the public, such as the sales floor of a shop. Everything inside it,
   except what is private, appears in the inventory's public catalogue:
@@ -228,7 +233,9 @@ a map of anyone's house. Search runs on the device, over its copy.
   asks for the phrase, never only a fingerprint, which works on someone
   asleep: exporting, adding a device, and adding a person to a private
   circle or to the inventory. The account's password only signs in; it never
-  opens the data.
+  opens the data. The phrase is one per person: when it changes on one
+  device, each other device asks for the new one at its next sync, and until
+  then a device with no connection still opens with the old one.
 - **A new device or a new member.** Each person has a key of their own,
   checked in person once: a member's phone scans the QR code the newcomer's
   device shows, or the two compare a short code over a call. Every key
@@ -321,5 +328,5 @@ These ideas are explored but kept out of the first version:
 
 ## Next step
 
-The data model on paper: entities, relations and fields, in
-`data-model.md`.
+The throwaway prototype of "How it gets built", on the
+[data model](data-model.md).
