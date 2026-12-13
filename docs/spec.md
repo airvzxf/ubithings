@@ -105,8 +105,12 @@ Both are first-class; the same software serves them.
   sees it, not even the inventory's administrators, and it never reaches
   anyone else's device; the server stores it encrypted with the circle's own
   key. A circle covers only what is given it, never what is inside: moving a
-  thing changes its place, never who sees or edits it. When something moves
-  into a place of another circle, the app offers to give it that circle
+  thing changes its place, never who sees or edits it. Something created
+  inside a place starts in the circle of the closest place around it that
+  its creator sees and whose circle they are in, so what you create in a box
+  with no circle inside your private place starts private too; the creator
+  may change it before saving. When something moves into a place where a new
+  thing would start in another circle, the app offers to give it that circle
   ("make it private too?"), and only if the person moving it may edit it.
   Making private something the whole inventory saw goes to the trash like a
   deletion: whoever did it or an inventory administrator can undo it.

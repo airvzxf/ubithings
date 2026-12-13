@@ -83,14 +83,14 @@ Ana, Leo, Sofi and Dad. Carlos must not learn that the safe exists.
    Sofi's box; what she creates inside it takes her circle (#56).
 3. Carlos's device never receives the safe, the boxes or what belongs to
    their circles (#60); only something with no circle kept inside them
-   reaches him, as in step 4. Ana, an administrator of the inventory, does
-   not see Leo's box either: she is not in his circle (#60). Nor can Dad,
-   who runs the server, read what it stores: since he left the circle, what
-   Leo writes in it uses a key that only Leo's devices hold (#60, #107).
-   Serving an altered web UI could get it; the signed native apps narrow
-   that (#47). Were the home install without HTTPS, Carlos could alter the
-   web UI on its way from the home network and get it too. The web UI
-   would warn about that, though an altered one could hide the warning
+   reaches him, as in steps 4 and 5. Ana, an administrator of the inventory,
+   does not see Leo's box either: she is not in his circle (#60). Nor can
+   Dad, who runs the server, read what it stores: since he left the circle,
+   what Leo writes in it uses a key that only Leo's devices hold (#60,
+   #107). Serving an altered web UI could get it; the signed native apps
+   narrow that (#47). Were the home install without HTTPS, Carlos could
+   alter the web UI on its way from the home network and get it too. The web
+   UI would warn about that, though an altered one could hide the warning
    (#106).
    If the family uses the native apps, he cannot (#111).
 4. The passports have no circle, and Dad keeps them in the safe. When he
@@ -98,6 +98,12 @@ Ana, Leo, Sofi and Dad. Carlos must not learn that the safe exists.
    says no, Carlos still finds them, with the path `place not visible →
    passports`: he learns that they are in a place he cannot see, not which
    place or where (#92).
+5. Dad also keeps the papers folder, with no circle, in the safe, and says
+   no again: Carlos sees `place not visible → papers folder`. The birth
+   certificate Dad later creates inside the folder starts in "Family
+   safe", the closest circle around it that he belongs to (#56), so Carlos
+   never sees it. Whatever Carlos creates in the folder starts in no
+   circle: he belongs to no circle on the path he sees.
 
 ## 4. The seven-year-old
 
