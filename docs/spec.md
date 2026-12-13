@@ -100,22 +100,23 @@ Both are first-class; the same software serves them.
   one circle at most; most belong to none, and then any member can add,
   move, edit and delete them. Everyone in a circle can see, add, move, edit
   and delete what belongs to it. Its level decides who else sees it: at the
-  members level, the rest of the inventory sees it, searches it and moves
-  it, but cannot edit or delete it; at the private level, only the circle
-  sees it, not even the inventory's administrators, and it never reaches
-  anyone else's device; the server stores it encrypted with the circle's own
-  key. A circle covers only what is given it, never what is inside: moving a
-  thing changes its place, never who sees or edits it. Something created
-  inside a place starts in the circle of the closest place around it that
-  its creator sees and whose circle they are in, so what you create in a box
-  with no circle inside your private place starts private too; the creator
-  may change it before saving. When something moves into a place where a new
-  thing would start in another circle, the app offers to give it that circle
-  ("make it private too?"), and only if the person moving it may edit it.
-  Making private something the whole inventory saw goes to the trash like a
-  deletion: whoever did it or an inventory administrator can undo it.
-  Something you see inside a place you do not see shows a path with no hint
-  of where it is: `place not visible → passports`.
+  members level, the rest of the inventory sees it, searches it, moves it,
+  moves things in or out of it and creates things inside it, but cannot edit
+  or delete it; at the private level, only the circle sees it, not even the
+  inventory's administrators, and it never reaches anyone else's device; the
+  server stores it encrypted with the circle's own key. A circle covers only
+  what is given it, never what is inside: moving a thing changes its place,
+  never who sees or edits it. Something created inside a place starts in the
+  circle of the closest place around it that its creator sees and whose
+  circle they are in, so what you create in a box with no circle inside your
+  private place starts private too; the creator may change it before saving.
+  When something moves into a place where a new thing would start in another
+  circle, the app offers to give it that circle ("make it private too?"),
+  and only if the person moving it may edit it. Making private something the
+  whole inventory saw goes to the trash like a deletion: whoever did it or
+  an inventory administrator can undo it. Something you see inside a place
+  you do not see shows a path with no hint of where it is:
+  `place not visible → passports`.
 - **Quantity**: a number, a unit from an open catalogue and a level (full,
   half, empty). Examples it must handle: "50 M5 screws", "3 drill bits of
   ½ inch", "a bottle of oil a quarter full".

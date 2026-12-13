@@ -60,8 +60,10 @@ end up sharing it.
    tools in the garage, outside the toolbox, he selects in one batch and
    gives them the circle at once (#97).
 3. Carlos sees, searches and moves Dad's tools, but cannot edit or delete
-   them (#57). Ana, an administrator of the inventory, can change that
-   circle or take things out of it (#58).
+   them (#57). He may put his tape measure in the toolbox, or create it
+   there: it does not join "Dad", since he is not in it (#56). Ana, an
+   administrator of the inventory, can change that circle or take things out
+   of it (#58).
 4. With seven people nothing changes: what each person sees depends only on
    the circle of each thing, never on walking the tree (#89).
 5. To go faster, Dad prints a sheet of labels and sticks them on the boxes
