@@ -19,6 +19,8 @@ Design, before implementation. Nothing runs yet.
   walked through.
 - [Data model](docs/data-model.md): what is stored, and what the server
   holds in clear.
+- [Prototype plan](docs/prototype-plan.md): the throwaway prototype that
+  answers the risky questions before version 1.
 
 ## License
 

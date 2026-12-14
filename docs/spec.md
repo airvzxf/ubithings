@@ -334,4 +334,5 @@ These ideas are explored but kept out of the first version:
 ## Next step
 
 The throwaway prototype of "How it gets built", on the
-[data model](data-model.md).
+[data model](data-model.md), as the [prototype plan](prototype-plan.md)
+lays out.
